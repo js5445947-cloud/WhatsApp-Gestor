@@ -1,0 +1,36 @@
+{
+  "appId": "com.bimcat.whatsappgestor",
+  "productName": "WhatsApp Gestor",
+  "asar": true,
+  "asarUnpack": [
+    "start.js",
+    "server.js",
+    "check-node.js",
+    "backend/**/*"
+  ],
+  "extraMetadata": {
+    "main": "main.js"
+  },
+  "files": [
+    "main.js",
+    "server.js",
+    "index.html",
+    "assets/**/*",
+    "backend/**/*",
+    "node_modules/**/*"
+  ],
+  "directories": {
+    "buildResources": "assets"
+  },
+  "win": {
+    "target": "nsis"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perUser": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "WhatsApp Gestor"
+  }
+}

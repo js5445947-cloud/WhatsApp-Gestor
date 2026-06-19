@@ -1,0 +1,85 @@
+{
+  "name": "whatsapp-gestor",
+  "version": "1.0.0",
+  "description": "WhatsApp Gestor - BIMCAT Consultants",
+  "main": "main.js",
+  "bin": "main.js",
+  "homepage": "./",
+  "scripts": {
+    "start-servers": "node start.js",
+    "start": "concurrently \"npm run start-servers\" \"wait-on http://localhost:8080 && electron .\"",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win --publish never"
+  },
+  "keywords": [],
+  "author": "BIMCAT Consultants",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.11.0",
+    "concurrently": "^10.0.3",
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.2",
+    "electron-is-dev": "^3.0.1",
+    "http-server": "^14.1.1",
+    "pkg": "^5.8.1",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.bimcat.whatsappgestor",
+    "asarUnpack": [
+      "start.js",
+      "server.js",
+      "backend/**/*"
+    ],
+    "productName": "WhatsApp Gestor",
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "index.html",
+      "assets/**/*",
+      "backend/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WhatsApp Gestor"
+    }
+  },
+  "pkg": {
+    "scripts": [
+      "start.js",
+      "server.js",
+      "backend/whatsapp-web.js"
+    ],
+    "targets": [
+      "node20-win-x64"
+    ],
+    "output": "WhatsApp-Gestor"
+  }
+}

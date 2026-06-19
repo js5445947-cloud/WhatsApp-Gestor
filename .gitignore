@@ -1,0 +1,16 @@
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/
+dist/
+build/
+*.exe
+*.msi
+package-lock.json
+.env
+.DS_Store
+src-tauri/target/
+
+*.rar
+*.zip
+chrome-bin/
+prueba*/
