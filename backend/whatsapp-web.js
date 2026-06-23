@@ -15,6 +15,7 @@ let qrCodeData = null;
 let isSyncing = false;
 
 // Inicializar cliente de WhatsApp
+
 const initializeClient = () => {
   client = new Client({
     authStrategy: new LocalAuth(),
