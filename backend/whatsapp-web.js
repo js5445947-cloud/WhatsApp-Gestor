@@ -5,6 +5,8 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 
+const browserConfig = require('../config/browser-config');
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -17,12 +19,16 @@ let isSyncing = false;
 // Inicializar cliente de WhatsApp
 
 const initializeClient = () => {
+  const puppeteerConfig = browserConfig.getPuppeteerConfig();
+  
+  if (!puppeteerConfig.executablePath) {
+    console.warn('\n⚠️  ADVERTENCIA: Chrome no encontrado localmente');
+    console.warn('    Se intentará usar Chrome del sistema o descargar\n');
+  }
+
   client = new Client({
     authStrategy: new LocalAuth(),
-    puppeteer: {
-      headless: true, // Cambiado a true para no abrir ventana, pero puedes verlo vía web
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
-    }
+    puppeteer: puppeteerConfig
   });
 
   // Evento: QR Code generado
